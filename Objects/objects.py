@@ -390,13 +390,23 @@ def density_summary(
 
     # Compute statistical metrics
     count = len(filtered_health_objects)
-    avg_density = round(sum(all_densities) / count if count else 0, 3)
-    median_density = round(statistics.median(all_densities), 3)
-    max_density = round(max(all_densities), 3)
-    min_density = round(min(all_densities), 3)
-    std_dev_density = round(statistics.stdev(all_densities) if count > 1 else 0, 3)
-    q1_density = round(statistics.quantiles(all_densities, n=4)[0], 3)
-    q3_density = round(statistics.quantiles(all_densities, n=4)[2], 3)
+
+    if count == 0:
+        avg_density = median_density = max_density = min_density = 0
+        std_dev_density = q1_density = q3_density = 0
+    elif count == 1:
+        avg_density = median_density = max_density = min_density = round(
+            all_densities[0], 3
+        )
+        std_dev_density = q1_density = q3_density = 0
+    else:
+        avg_density = round(sum(all_densities) / count, 3)
+        median_density = round(statistics.median(all_densities), 3)
+        max_density = round(max(all_densities), 3)
+        min_density = round(min(all_densities), 3)
+        std_dev_density = round(statistics.stdev(all_densities), 3)
+        q1_density = round(statistics.quantiles(all_densities, n=4)[0], 3)
+        q3_density = round(statistics.quantiles(all_densities, n=4)[2], 3)
 
     # Prepare the summary table
     data = [
