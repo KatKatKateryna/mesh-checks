@@ -122,7 +122,7 @@ class Report:
                         (
                             "TEXTCOLOR",
                             (1, 6),
-                            (1, 7),
+                            (1, 6),
                             result_color,
                         )  # Targeting only the "Result" cell
                     ]
